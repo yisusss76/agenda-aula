@@ -1,2 +1,2 @@
-# agenda-aula
-Agenda privada de exámenes y entregas. Práctica 3 de Itinerario para la empleabilidad · Los Mugiwara.
+# Agenda Aula
+Agenda privada de exámenes y entregas de Los Mugiwara. Práctica 3 de Itinerario para la empleabilidad.

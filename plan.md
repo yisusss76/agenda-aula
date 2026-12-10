@@ -1,0 +1,18 @@
+# Plan de Agenda Aula
+Cada casilla registra la comprobación técnica del agente. La revisión de otro integrante y la aceptación en clase se anotan por separado en DIARIO.md.
+## Preparación
+- [ ] T1. Arrancar la página inicial (H1). Aceptación: HTTP 200 y título Agenda Aula.
+## Datos
+- [ ] T2. Crear el esquema y la conexión (H1–H5). Aceptación: conectar con PDO y consultar las dos tablas.
+## Funcionalidades
+- [ ] T3. Registrar estudiantes (H1). Aceptación: registro válido y rechazo de correo repetido, contraseña corta y confirmación distinta.
+- [ ] T4. Abrir y cerrar sesiones (H1). Aceptación: acceso correcto, redirección de visitante y salida por POST.
+- [ ] T5. Crear eventos (H2). Aceptación: guardar una entrega, conservar entradas inválidas y admitir fechas pasadas con advertencia.
+- [ ] T6. Editar y eliminar con confirmación (H2). Aceptación: corregir un evento propio y confirmar expresamente su borrado.
+- [ ] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.
+- [ ] T8. Calcular avisos (H4). Aceptación: comprobar +49 h, +48 h, +24 h, 0 h y −1 min con reloj fijo.
+- [ ] T9. Refrescar el panel (H4). Aceptación: la API autentica al usuario y el cliente actualiza cada 60 segundos.
+- [ ] T10. Completar y reabrir (H5). Aceptación: el evento sale de pendientes y deja de generar aviso hasta que se reabre.
+## Diseño y cierre
+- [ ] T11. Adaptar la interfaz (H1–H5). Aceptación: probar móvil y escritorio, foco visible y botones de 44 px.
+- [ ] T12. Preparar la defensa y el arranque (H1–H5). Aceptación: instrucciones reproducibles, guion de 15 minutos y casos de prueba para el equipo.
