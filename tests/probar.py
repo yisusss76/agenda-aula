@@ -10,3 +10,35 @@ foreach (['usuarios', 'eventos'] as $tabla) {
 }
 echo 'PDO: usuarios y eventos accesibles.';"""
 subprocess.run([os.environ.get("PHP_AGENDA","php"), "-r", codigo], cwd=raiz, check=True)
+from urllib import request, parse, error
+from http.cookiejar import CookieJar
+from html import unescape
+import re
+import uuid
+
+base = os.environ.get("AGENDA_URL", "http://127.0.0.1:8000")
+correo = "demo-" + uuid.uuid4().hex + "@example.test"
+clave = "Agenda-para-pruebas-2026"
+def navegador():
+    return request.build_opener(request.HTTPCookieProcessor(CookieJar()))
+cliente = navegador()
+def abrir(ruta, datos=None, sesion=None, esperado=200):
+    peticion = request.Request(base + ruta, data=parse.urlencode(datos).encode() if datos is not None else None)
+    try:
+        respuesta = (sesion or cliente).open(peticion)
+    except error.HTTPError as fallo:
+        respuesta = fallo
+    with respuesta:
+        cuerpo = respuesta.read().decode()
+        assert respuesta.status == esperado, (ruta, respuesta.status, cuerpo[:300])
+        return cuerpo
+def ficha(ruta, sesion=None):
+    html = abrir(ruta, sesion=sesion)
+    return re.search(r'name="token" value="([^"]+)"', html).group(1)
+def registro(direccion, contrasena, confirmacion, sesion=None):
+    return abrir("/acciones/registro.php", {"token":ficha("/registro.php",sesion), "correo":direccion, "clave":contrasena, "confirmacion":confirmacion, "nombre":"Estudiante de prueba"},sesion)
+assert "12 caracteres" in registro(correo,"corta","corta")
+assert "no coincide" in registro(correo,clave,"distinta")
+assert "Cuenta creada" in registro(correo,clave,clave)
+assert "ya está registrado" in registro(correo.upper(),clave,clave)
+print("Registro válido y 3 rechazos correctos.")
