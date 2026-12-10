@@ -1,7 +1,8 @@
 # Plan de Agenda Aula
 Cada casilla registra la comprobación técnica del agente. La revisión de otro integrante y la aceptación en clase se anotan por separado en DIARIO.md.
 ## Preparación
-- [ ] T1. Arrancar la página inicial (H1). Aceptación: HTTP 200 y título Agenda Aula.
+- [x] T1. Arrancar la página inicial (H1). Aceptación: HTTP 200 y título Agenda Aula.
+  - Comprobado: La página inicial respondió correctamente mediante HTTP con PHP 8.3 y MySQL 8.4 disponible · [ejecución 48512372144](https://github.com/yisusss76/agenda-aula/actions/runs/48512372144).
 ## Datos
 - [ ] T2. Crear el esquema y la conexión (H1–H5). Aceptación: conectar con PDO y consultar las dos tablas.
 ## Funcionalidades
