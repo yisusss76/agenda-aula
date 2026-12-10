@@ -5,3 +5,4 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - T1 verificada: La página inicial respondió correctamente mediante HTTP con PHP 8.3 y MySQL 8.4 disponible. Ejecución 48512372144.
 - T2 verificada: PDO consulta usuarios y eventos tras cargar el esquema en MySQL 8.4. Ejecución 48512581229.
 - Incidencia en T3: la ejecución 48512779136 perdió la conexión en la comprobación inicial de MySQL. El ping local declaró listo el servidor temporal de arranque. Se corrige el control para probar la conexión TCP a la base, con el usuario real de pruebas. T3 sigue pendiente hasta repetir el flujo.
+- T3 verificada: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta. Ejecución 48512966132.

@@ -7,7 +7,8 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
 - [x] T2. Crear el esquema y la conexión (H1–H5). Aceptación: conectar con PDO y consultar las dos tablas.
   - Comprobado: PDO consulta usuarios y eventos tras cargar el esquema en MySQL 8.4 · [ejecución 48512581229](https://github.com/yisusss76/agenda-aula/actions/runs/48512581229).
 ## Funcionalidades
-- [ ] T3. Registrar estudiantes (H1). Aceptación: registro válido y rechazo de correo repetido, contraseña corta y confirmación distinta.
+- [x] T3. Registrar estudiantes (H1). Aceptación: registro válido y rechazo de correo repetido, contraseña corta y confirmación distinta.
+  - Comprobado: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta · [ejecución 48512966132](https://github.com/yisusss76/agenda-aula/actions/runs/48512966132).
 - [ ] T4. Abrir y cerrar sesiones (H1). Aceptación: acceso correcto, redirección de visitante y salida por POST.
 - [ ] T5. Crear eventos (H2). Aceptación: guardar una entrega, conservar entradas inválidas y admitir fechas pasadas con advertencia.
 - [ ] T6. Editar y eliminar con confirmación (H2). Aceptación: corregir un evento propio y confirmar expresamente su borrado.

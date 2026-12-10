@@ -1,2 +1,3 @@
-<!doctype html>
-<html lang="es"><meta charset="utf-8"><title>Agenda Aula</title><h1>Agenda Aula</h1><p>Exámenes y entregas de clase.</p></html>
+<?php
+require_once __DIR__ . '/../src/autenticacion.php';
+redirigir(empty($_SESSION['usuario']) ? '/login.php' : '/agenda.php');
