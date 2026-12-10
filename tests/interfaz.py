@@ -15,6 +15,8 @@ opciones = webdriver.ChromeOptions()
 opciones.add_argument("--window-size=1366,850")
 opciones.add_argument("--disable-dev-shm-usage")
 opciones.add_argument("--no-first-run")
+opciones.add_experimental_option("prefs", {"credentials_enable_service":False, "profile.password_manager_enabled":False, "translate.enabled":False})
+opciones.add_argument("--lang=es")
 opciones.set_capability("goog:loggingPrefs", {"browser": "ALL"})
 navegador = webdriver.Chrome(options=opciones)
 base = os.environ.get("AGENDA_URL", "http://127.0.0.1:8000")
@@ -29,6 +31,13 @@ def campo(nombre):
 
 def pulsar(selector):
     navegador.find_element(By.CSS_SELECTOR, selector).click()
+
+def enviar(ruta_destino):
+    formulario = navegador.find_element(By.CSS_SELECTOR, "form[method='post']")
+    errores = navegador.execute_script("return Array.from(arguments[0].elements).filter(e=>e.validity && !e.validity.valid).map(e=>[e.name,e.validationMessage])", formulario)
+    assert not errores, errores
+    navegador.execute_script("arguments[0].requestSubmit()", formulario)
+    WebDriverWait(navegador,10).until(lambda d: ruta_destino in d.current_url)
 
 def pausa():
     time.sleep(1.2)
@@ -55,9 +64,10 @@ try:
     campo("clave").send_keys(clave)
     campo("confirmacion").send_keys(clave)
     pausa()
-    pulsar("form button")
+    enviar("/login.php")
     campo("correo").send_keys(correo)
-    campo("clave").send_keys(clave,Keys.ENTER)
+    campo("clave").send_keys(clave)
+    enviar("/agenda.php")
     WebDriverWait(navegador,10).until(lambda d:"Mi agenda" in d.title)
     pausa()
     navegador.find_element(By.LINK_TEXT,"Añadir evento").click()
@@ -69,7 +79,7 @@ try:
     assert campo("fecha").get_property("value") == manana
     assert campo("hora").get_property("value") == "11:00"
     pausa()
-    pulsar("form button")
+    enviar("/agenda.php")
     try:
         WebDriverWait(navegador,10).until(lambda d:"Mi agenda" in d.title)
     except Exception:
@@ -91,7 +101,7 @@ try:
     navegador.find_element(By.LINK_TEXT,"Editar").click()
     campo("titulo").clear()
     campo("titulo").send_keys("Práctica de accesibilidad revisada")
-    pulsar("form button")
+    enviar("/agenda.php")
     pausa()
     pulsar(".acciones form button")
     assert "No tienes avisos" in navegador.find_element(By.ID,"estado-avisos").text
@@ -109,6 +119,9 @@ try:
     WebDriverWait(navegador,5).until(lambda d:"No se han podido" in d.find_element(By.ID,"estado-avisos").text)
     navegador.execute_script("window.fetch=window.consultaOriginal; actualizarAvisos()")
     WebDriverWait(navegador,5).until(lambda d:"Próximo" in d.find_element(By.ID,"avisos").text)
+except Exception:
+    print("Pantalla del fallo:", navegador.current_url, navegador.find_element(By.TAG_NAME,"body").text[:1500], flush=True)
+    raise
 finally:
     if grabador:
         grabador.communicate(input=b"q",timeout=20)
