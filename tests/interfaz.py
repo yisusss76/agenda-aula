@@ -65,9 +65,17 @@ try:
     campo("asignatura").send_keys("Diseño de interfaces")
     Select(campo("tipo")).select_by_value("entrega")
     manana = (datetime.now(ZoneInfo("Europe/Madrid")) + timedelta(days=1)).strftime("%Y-%m-%d")
-    navegador.execute_script("arguments[0].value=arguments[1];arguments[2].value='11:00'",campo("fecha"),manana,campo("hora"))
+    navegador.execute_script("arguments[0].value = arguments[1]; arguments[2].value = '11:00';", campo("fecha"), manana, campo("hora"))
+    assert campo("fecha").get_property("value") == manana
+    assert campo("hora").get_property("value") == "11:00"
     pausa()
     pulsar("form button")
+    try:
+        WebDriverWait(navegador,10).until(lambda d:"Mi agenda" in d.title)
+    except Exception:
+        print("Página tras guardar:", navegador.current_url, navegador.find_element(By.TAG_NAME,"main").text)
+        print("Campos inválidos:", navegador.execute_script("return Array.from(document.querySelectorAll(':invalid')).map(e=>[e.name,e.validationMessage])"))
+        raise
     assert "Próximo" in navegador.find_element(By.ID,"avisos").text
     Select(campo("tipo")).select_by_value("entrega")
     pulsar("form.filtros button")
