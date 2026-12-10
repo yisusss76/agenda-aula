@@ -8,6 +8,7 @@ $usuario = exigirUsuario();
 $tipo = is_string($_GET['tipo'] ?? null) ? $_GET['tipo'] : '';
 $estado = is_string($_GET['estado'] ?? null) ? $_GET['estado'] : 'pendiente';
 $eventos = listarEventos($usuario, $tipo, $estado);
+$avisos = avisosDeEventos(listarEventos($usuario), $ahora);
 inicio('Mi agenda');
 ?>
 <div class="titulo"><h1>Mi agenda</h1><a class="boton" href="/evento.php">Añadir evento</a></div>
@@ -21,7 +22,7 @@ inicio('Mi agenda');
         <option value="<?= $valor ?>" <?= $estado === $valor ? 'selected' : '' ?>><?= $nombre ?></option>
     <?php endforeach; ?></select></div><button>Aplicar filtros</button>
 </form>
-<section aria-label="Mis eventos">
+<div class="distribucion"><section aria-label="Mis eventos">
 <?php if (!$eventos): ?><p class="vacio">No hay eventos con estos filtros.</p><?php endif; ?>
 <?php foreach ($eventos as $evento): ?>
     <article data-evento="<?= (int)$evento['id'] ?>">
@@ -36,4 +37,11 @@ inicio('Mi agenda');
     </article>
 <?php endforeach; ?>
 </section>
+<aside aria-labelledby="titulo-avisos"><h2 id="titulo-avisos">Avisos</h2>
+<p>Eventos pendientes vencidos o que vencen en las próximas 48 horas.</p>
+<p id="estado-avisos" role="status"><?= $avisos ? '' : 'No tienes avisos.' ?></p>
+<ul id="avisos"><?php foreach ($avisos as $aviso): ?>
+    <li><strong><?= texto($aviso['etiqueta']) ?></strong> · <?= texto($aviso['titulo']) ?></li>
+<?php endforeach; ?></ul></aside></div>
+<script src="/assets/js/agenda.js" defer></script>
 <?php require __DIR__ . '/../templates/pie.php'; ?>

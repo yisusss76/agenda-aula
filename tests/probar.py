@@ -93,3 +93,10 @@ abrir("/acciones/salida.php", {"token":ficha("/logout.php")})
 entrar(correo,clave)
 assert "Entrega primera" in abrir("/agenda.php")
 print("Persistencia tras salir, orden estable, combinación de filtros y estado vacío correctos.")
+
+import json
+avisos = json.loads(abrir("/api/avisos.php"))
+assert any(a["titulo"]=="Entrega primera" and a["etiqueta"]=="Vencido" for a in avisos)
+assert json.loads(abrir("/api/avisos.php",sesion=otra)) == []
+abrir("/api/avisos.php",sesion=navegador(),esperado=401)
+print("API de avisos autenticada y limitada a la cuenta.")

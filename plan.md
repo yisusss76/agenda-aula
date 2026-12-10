@@ -17,7 +17,8 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
   - Comprobado: Dos cuentas ficticias comprueban edición, aislamiento y borrado con confirmación · [prueba 48619758608](https://github.com/yisusss76/agenda-aula/actions/runs/48619758608).
 - [x] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.
   - Comprobado: La agenda conserva los datos y combina tipo y estado con orden estable y resultado vacío · [prueba 48620002826](https://github.com/yisusss76/agenda-aula/actions/runs/48620002826).
-- [ ] T8. Calcular avisos (H4). Aceptación: comprobar +49 h, +48 h, +24 h, 0 h y −1 min con reloj fijo.
+- [x] T8. Calcular avisos (H4). Aceptación: comprobar +49 h, +48 h, +24 h, 0 h y −1 min con reloj fijo.
+  - Comprobado: Un reloj fijo valida −1 min, 0 h, +24 h, +48 h y +49 h, también para eventos completados y con cambio de hora · [prueba 48620242101](https://github.com/yisusss76/agenda-aula/actions/runs/48620242101).
 - [ ] T9. Refrescar el panel (H4). Aceptación: la API autentica al usuario y el cliente actualiza cada 60 segundos.
 - [ ] T10. Completar y reabrir (H5). Aceptación: el evento sale de pendientes y deja de generar aviso hasta que se reabre.
 ## Diseño y cierre
