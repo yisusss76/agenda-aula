@@ -8,3 +8,4 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - T3 verificada: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta. Ejecución 48512966132.
 - T4 verificada: Inicio y cierre de sesión, acceso protegido y rechazo de método o token inválidos. Ejecución 48513173562.
 - T5 verificada: La aplicación guarda una entrega pasada con advertencia, conserva el formulario y rechaza fechas imposibles. Ejecución 48513335716.
+- T6. Dos cuentas ficticias comprueban edición, aislamiento y borrado con confirmación. Ejecución 48619758608.

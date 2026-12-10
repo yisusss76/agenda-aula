@@ -24,9 +24,19 @@ function actualizarEvento(int $usuario, int $id, array $datos): void
     $consulta = conectar()->prepare('UPDATE eventos SET titulo=?, asignatura=?, tipo=?, fecha_hora=?, descripcion=?, actualizado_en=? WHERE id=? AND usuario_id=?');
     $consulta->execute([$datos['titulo'],$datos['asignatura'],$datos['tipo'],$datos['fechaSql'],$datos['descripcion'] === '' ? null : $datos['descripcion'],date('Y-m-d H:i:s'),$id,$usuario]);
 }
-function listarEventos(int $usuario): array
+function listarEventos(int $usuario, string $tipo = '', string $estado = 'pendiente'): array
 {
-    $consulta = conectar()->prepare('SELECT * FROM eventos WHERE usuario_id=? ORDER BY fecha_hora, id');
-    $consulta->execute([$usuario]);
+    $sql = 'SELECT * FROM eventos WHERE usuario_id = ?';
+    $valores = [$usuario];
+    if (in_array($tipo, ['examen', 'entrega'], true)) {
+        $sql .= ' AND tipo = ?';
+        $valores[] = $tipo;
+    }
+    if ($estado !== 'todos') {
+        $sql .= ' AND estado = ?';
+        $valores[] = $estado === 'completado' ? 'completado' : 'pendiente';
+    }
+    $consulta = conectar()->prepare($sql . ' ORDER BY fecha_hora, id');
+    $consulta->execute($valores);
     return $consulta->fetchAll();
 }
