@@ -100,3 +100,14 @@ assert any(a["titulo"]=="Entrega primera" and a["etiqueta"]=="Vencido" for a in 
 assert json.loads(abrir("/api/avisos.php",sesion=otra)) == []
 abrir("/api/avisos.php",sesion=navegador(),esperado=401)
 print("API de avisos autenticada y limitada a la cuenta.")
+
+evento = primer_id()
+def cambiar(estado):
+    return abrir("/acciones/cambiar-estado.php",{"token":ficha("/logout.php"),"id":evento,"estado":estado})
+assert "Evento completado" in cambiar("completado")
+assert "<h2>Entrega primera</h2>" not in abrir("/agenda.php")
+assert "<h2>Entrega primera</h2>" in abrir("/agenda.php?estado=completado")
+assert not any(str(a["id"])==evento for a in json.loads(abrir("/api/avisos.php")))
+assert "Evento reabierto" in cambiar("pendiente")
+assert any(str(a["id"])==evento for a in json.loads(abrir("/api/avisos.php")))
+print("Completar y reabrir recalculan agenda y avisos.")

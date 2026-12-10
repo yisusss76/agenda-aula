@@ -33,7 +33,12 @@ inicio('Mi agenda');
         <time><?= texto((new DateTimeImmutable($evento['fecha_hora']))->format('d/m/Y H:i')) ?></time>
         <p><?= texto($evento['descripcion']) ?></p>
         <div class="acciones"><a href="/evento.php?id=<?= (int)$evento['id'] ?>">Editar</a>
-        <a href="/eliminar.php?id=<?= (int)$evento['id'] ?>">Eliminar</a></div>
+        <a href="/eliminar.php?id=<?= (int)$evento['id'] ?>">Eliminar</a>
+        <form method="post" action="/acciones/cambiar-estado.php">
+            <?= campoToken() ?><input type="hidden" name="id" value="<?= (int)$evento['id'] ?>">
+            <input type="hidden" name="estado" value="<?= $evento['estado'] === 'pendiente' ? 'completado' : 'pendiente' ?>">
+            <button><?= $evento['estado'] === 'pendiente' ? 'Completar' : 'Reabrir' ?></button>
+        </form></div>
     </article>
 <?php endforeach; ?>
 </section>
