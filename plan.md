@@ -15,7 +15,8 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
   - Comprobado: La aplicación guarda una entrega pasada con advertencia, conserva el formulario y rechaza fechas imposibles · [ejecución 48513335716](https://github.com/yisusss76/agenda-aula/actions/runs/48513335716).
 - [x] T6. Editar y eliminar con confirmación (H2). Aceptación: corregir un evento propio y confirmar expresamente su borrado.
   - Comprobado: Dos cuentas ficticias comprueban edición, aislamiento y borrado con confirmación · [prueba 48619758608](https://github.com/yisusss76/agenda-aula/actions/runs/48619758608).
-- [ ] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.
+- [x] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.
+  - Comprobado: La agenda conserva los datos y combina tipo y estado con orden estable y resultado vacío · [prueba 48620002826](https://github.com/yisusss76/agenda-aula/actions/runs/48620002826).
 - [ ] T8. Calcular avisos (H4). Aceptación: comprobar +49 h, +48 h, +24 h, 0 h y −1 min con reloj fijo.
 - [ ] T9. Refrescar el panel (H4). Aceptación: la API autentica al usuario y el cliente actualiza cada 60 segundos.
 - [ ] T10. Completar y reabrir (H5). Aceptación: el evento sale de pendientes y deja de generar aviso hasta que se reabre.

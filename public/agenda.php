@@ -2,6 +2,8 @@
 require_once __DIR__ . '/../src/autenticacion.php';
 require_once __DIR__ . '/../src/eventos.php';
 require_once __DIR__ . '/../templates/cabecera.php';
+require_once __DIR__ . '/../src/avisos.php';
+$ahora = new DateTimeImmutable();
 $usuario = exigirUsuario();
 $tipo = is_string($_GET['tipo'] ?? null) ? $_GET['tipo'] : '';
 $estado = is_string($_GET['estado'] ?? null) ? $_GET['estado'] : 'pendiente';
@@ -26,6 +28,7 @@ inicio('Mi agenda');
         <p><?= texto($evento['asignatura']) ?> · <?= $evento['tipo'] === 'examen' ? 'Examen' : 'Entrega' ?></p>
         <h2><?= texto($evento['titulo']) ?></h2>
         <p class="estado"><?= $evento['estado'] === 'pendiente' ? 'Pendiente' : 'Completado' ?></p>
+        <span class="etiqueta" data-aviso><?= texto(etiquetaAviso($evento['fecha_hora'], $evento['estado'], $ahora)) ?></span>
         <time><?= texto((new DateTimeImmutable($evento['fecha_hora']))->format('d/m/Y H:i')) ?></time>
         <p><?= texto($evento['descripcion']) ?></p>
         <div class="acciones"><a href="/evento.php?id=<?= (int)$evento['id'] ?>">Editar</a>
