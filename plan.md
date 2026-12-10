@@ -11,7 +11,8 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
   - Comprobado: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta · [ejecución 48512966132](https://github.com/yisusss76/agenda-aula/actions/runs/48512966132).
 - [x] T4. Abrir y cerrar sesiones (H1). Aceptación: acceso correcto, redirección de visitante y salida por POST.
   - Comprobado: Inicio y cierre de sesión, acceso protegido y rechazo de método o token inválidos · [ejecución 48513173562](https://github.com/yisusss76/agenda-aula/actions/runs/48513173562).
-- [ ] T5. Crear eventos (H2). Aceptación: guardar una entrega, conservar entradas inválidas y admitir fechas pasadas con advertencia.
+- [x] T5. Crear eventos (H2). Aceptación: guardar una entrega, conservar entradas inválidas y admitir fechas pasadas con advertencia.
+  - Comprobado: La aplicación guarda una entrega pasada con advertencia, conserva el formulario y rechaza fechas imposibles · [ejecución 48513335716](https://github.com/yisusss76/agenda-aula/actions/runs/48513335716).
 - [ ] T6. Editar y eliminar con confirmación (H2). Aceptación: corregir un evento propio y confirmar expresamente su borrado.
 - [ ] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.
 - [ ] T8. Calcular avisos (H4). Aceptación: comprobar +49 h, +48 h, +24 h, 0 h y −1 min con reloj fijo.

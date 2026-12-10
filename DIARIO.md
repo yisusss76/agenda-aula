@@ -7,3 +7,4 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - Incidencia en T3: la ejecución 48512779136 perdió la conexión en la comprobación inicial de MySQL. El ping local declaró listo el servidor temporal de arranque. Se corrige el control para probar la conexión TCP a la base, con el usuario real de pruebas. T3 sigue pendiente hasta repetir el flujo.
 - T3 verificada: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta. Ejecución 48512966132.
 - T4 verificada: Inicio y cierre de sesión, acceso protegido y rechazo de método o token inválidos. Ejecución 48513173562.
+- T5 verificada: La aplicación guarda una entrega pasada con advertencia, conserva el formulario y rechaza fechas imposibles. Ejecución 48513335716.

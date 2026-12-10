@@ -11,7 +11,11 @@ foreach (['id','titulo','asignatura','tipo','fecha','hora','descripcion'] as $ca
 $errores = validarEvento($datos);
 if (!$errores) {
     try {
-        guardarNuevo($usuario, $datos);
+        if ($datos['id'] === '') {
+            guardarNuevo($usuario, $datos);
+        } else {
+            actualizarEvento($usuario, (int)$datos['id'], $datos);
+        }
         $pasado = $datos['fechaSql'] < date('Y-m-d H:i:s');
         mensaje($pasado ? 'Evento guardado. Atención: la fecha ya ha pasado.' : 'Evento guardado.');
         redirigir('/agenda.php');

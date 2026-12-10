@@ -62,3 +62,23 @@ assert "fecha y una hora válidas" in fallo and "Entrega de prueba" in fallo
 assert "Campo obligatorio" in guardar(titulo="")
 assert "la fecha ya ha pasado" in guardar()
 print("Validación, conservación del formulario y fecha pasada correctas.")
+
+def primer_id():
+    return re.search(r'data-evento="([0-9]+)"',abrir("/agenda.php")).group(1)
+identificador = primer_id()
+assert "Entrega de prueba" in abrir("/evento.php?id="+identificador)
+assert "Cambiada" in guardar(titulo="Cambiada",identificador=identificador)
+assert "Confirmar eliminación" in abrir("/eliminar.php?id="+identificador)
+assert "Cambiada" in abrir("/agenda.php")
+otra = navegador()
+otro_correo = "otro-" + correo
+registro(otro_correo,clave,clave,otra)
+entrar(otro_correo,clave,otra)
+assert "Cambiada" not in abrir("/agenda.php",sesion=otra)
+abrir("/evento.php?id="+identificador,sesion=otra,esperado=404)
+abrir("/acciones/eliminar.php",{"id":identificador,"token":ficha("/logout.php",otra)},otra,404)
+abrir("/acciones/guardar-evento.php",{"id":identificador,"token":ficha("/evento.php",otra),"titulo":"Cambio","asignatura":"Prueba","tipo":"examen","fecha":"2026-12-10","hora":"10:00"},otra,404)
+assert "Cambiada" in abrir("/agenda.php")
+abrir("/acciones/eliminar.php",{"id":identificador,"token":ficha("/eliminar.php?id="+identificador)})
+assert "Cambiada" not in abrir("/agenda.php")
+print("Edición, borrado confirmado y aislamiento de dos cuentas correctos.")

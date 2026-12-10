@@ -3,6 +3,11 @@ require_once __DIR__ . '/../src/autenticacion.php';
 require_once __DIR__ . '/../src/eventos.php';
 require_once __DIR__ . '/../templates/cabecera.php';
 $usuario = exigirUsuario();
+if (!isset($datos) && isset($_GET['id'])) {
+    $datos = obtenerEvento($usuario, (int)$_GET['id']);
+    $datos['fecha'] = substr($datos['fecha_hora'], 0, 10);
+    $datos['hora'] = substr($datos['fecha_hora'], 11, 5);
+}
 $datos ??= [];
 $errores ??= [];
 inicio('Evento');
