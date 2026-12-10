@@ -12,3 +12,4 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - T7. La agenda conserva los datos y combina tipo y estado con orden estable y resultado vacío. Ejecución 48620002826.
 - T8. Un reloj fijo valida −1 min, 0 h, +24 h, +48 h y +49 h, también para eventos completados y con cambio de hora. Ejecución 48620242101.
 - T9. La API responde con avisos propios, rechaza visitantes y la agenda programa la actualización a 60 segundos. Ejecución 48620473208.
+- T10. Completar quita el aviso y conserva el evento en Completados; reabrir lo devuelve a pendientes y recupera su aviso. Ejecución 48620771536.

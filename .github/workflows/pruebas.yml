@@ -24,6 +24,11 @@ jobs:
           php -v
           php -r "exit(PHP_MAJOR_VERSION == 8 && PHP_MINOR_VERSION == 3 && extension_loaded('pdo_mysql') ? 0 : 1);"
           MYSQL_PWD=cuenta-ci-efimera mysql -h127.0.0.1 -uagenda_app agenda_aula -e "SELECT VERSION()"
+      - name: Preparar el navegador de pruebas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/navegador"
+          "$RUNNER_TEMP/navegador/bin/pip" -q install selenium==4.27.1
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install ffmpeg; fi
       - name: Preparar y probar
         run: |
           find . -name '*.php' -print0 | xargs -0 -r -n1 php -l
@@ -36,3 +41,10 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsSL http://127.0.0.1:8000 | grep -q 'Agenda Aula'
           if test -f tests/limites.php; then php tests/limites.php; fi
           if test -f tests/probar.py; then python3 tests/probar.py; fi
+          mkdir -p evidencias
+          xvfb-run -a -s "-screen 0 1366x850x24" "$RUNNER_TEMP/navegador/bin/python" tests/interfaz.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-agenda-aula
+          path: evidencias/
+          retention-days: 90
