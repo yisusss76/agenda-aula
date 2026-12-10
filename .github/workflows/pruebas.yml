@@ -16,7 +16,7 @@ jobs:
           MYSQL_PASSWORD: cuenta-ci-efimera
         ports:
           - 3306:3306
-        options: --health-cmd="mysqladmin ping -h localhost" --health-interval=5s --health-timeout=3s --health-retries=24
+        options: --health-cmd="mysql --protocol=TCP -h127.0.0.1 -uagenda_app -pcuenta-ci-efimera agenda_aula -e 'SELECT 1'" --health-interval=5s --health-timeout=3s --health-retries=24
     steps:
       - uses: actions/checkout@v4
       - name: Comprobar PHP y MySQL

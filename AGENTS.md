@@ -20,3 +20,5 @@ Variables y funciones en español camelCase sin tildes; ficheros en minúsculas 
 El equipo abre la aplicación, comprueba los resultados, anota la revisión y acepta o reabre la tarea. Debe validar privacidad, persistencia, escritorio, móvil, errores y regresión antes de cerrar. Documenta incidencias y reglas que se aclaren en commits identificables.
 ## Skills
 Lee skills/validar-formularios/SKILL.md en T3–T6, skills/revisar-avisos/SKILL.md en T8–T10 y skills/revisar-interfaz/SKILL.md en T11.
+## Ajuste tras una prueba real
+Antes de lanzar pruebas de la app, espera a que el usuario de pruebas ejecute SELECT 1 por TCP en la base objetivo. Un ping local puede responder durante el arranque provisional de MySQL.

@@ -4,3 +4,4 @@ Jesús aportó la ficha y autorizó el repositorio. El agente trabaja en feat/ag
 El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PHP 8.3.x y MySQL 8.4.x. Las pruebas locales se harán en un directorio de datos temporal independiente.
 - T1 verificada: La página inicial respondió correctamente mediante HTTP con PHP 8.3 y MySQL 8.4 disponible. Ejecución 48512372144.
 - T2 verificada: PDO consulta usuarios y eventos tras cargar el esquema en MySQL 8.4. Ejecución 48512581229.
+- Incidencia en T3: la ejecución 48512779136 perdió la conexión en la comprobación inicial de MySQL. El ping local declaró listo el servidor temporal de arranque. Se corrige el control para probar la conexión TCP a la base, con el usuario real de pruebas. T3 sigue pendiente hasta repetir el flujo.
