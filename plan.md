@@ -9,7 +9,8 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
 ## Funcionalidades
 - [x] T3. Registrar estudiantes (H1). Aceptación: registro válido y rechazo de correo repetido, contraseña corta y confirmación distinta.
   - Comprobado: Registro válido y rechazo de duplicado, contraseña corta y confirmación distinta · [ejecución 48512966132](https://github.com/yisusss76/agenda-aula/actions/runs/48512966132).
-- [ ] T4. Abrir y cerrar sesiones (H1). Aceptación: acceso correcto, redirección de visitante y salida por POST.
+- [x] T4. Abrir y cerrar sesiones (H1). Aceptación: acceso correcto, redirección de visitante y salida por POST.
+  - Comprobado: Inicio y cierre de sesión, acceso protegido y rechazo de método o token inválidos · [ejecución 48513173562](https://github.com/yisusss76/agenda-aula/actions/runs/48513173562).
 - [ ] T5. Crear eventos (H2). Aceptación: guardar una entrega, conservar entradas inválidas y admitir fechas pasadas con advertencia.
 - [ ] T6. Editar y eliminar con confirmación (H2). Aceptación: corregir un evento propio y confirmar expresamente su borrado.
 - [ ] T7. Listar y filtrar (H3). Aceptación: orden por fecha e id, filtros combinados y mensaje vacío.

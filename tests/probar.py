@@ -54,3 +54,11 @@ abrir("/acciones/salida.php", {"token":ficha("/logout.php")})
 assert "Iniciar sesión" in abrir("/agenda.php")
 entrar(correo,clave)
 print("Sesión privada, salida y protección de formularios correctas.")
+
+def guardar(titulo="Entrega de prueba", fecha="2020-05-01", tipo="entrega", identificador="", sesion=None):
+    return abrir("/acciones/guardar-evento.php", {"token":ficha("/evento.php",sesion), "id":identificador, "titulo":titulo, "asignatura":"DAW", "tipo":tipo, "fecha":fecha, "hora":"12:30","descripcion":"Material ficticio"},sesion)
+fallo = guardar(fecha="2026-02-31")
+assert "fecha y una hora válidas" in fallo and "Entrega de prueba" in fallo
+assert "Campo obligatorio" in guardar(titulo="")
+assert "la fecha ya ha pasado" in guardar()
+print("Validación, conservación del formulario y fecha pasada correctas.")
