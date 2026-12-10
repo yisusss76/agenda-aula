@@ -24,5 +24,6 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
 - [x] T10. Completar y reabrir (H5). Aceptación: el evento sale de pendientes y deja de generar aviso hasta que se reabre.
   - Comprobado: Completar quita el aviso y conserva el evento en Completados; reabrir lo devuelve a pendientes y recupera su aviso · [prueba 48620771536](https://github.com/yisusss76/agenda-aula/actions/runs/48620771536).
 ## Diseño y cierre
-- [ ] T11. Adaptar la interfaz (H1–H5). Aceptación: probar móvil y escritorio, foco visible y botones de 44 px.
+- [x] T11. Adaptar la interfaz (H1–H5). Aceptación: probar móvil y escritorio, foco visible y botones de 44 px.
+  - Comprobado: Chrome recorrió las cinco historias, comprobó teclado, zoom, dimensiones y fallos de refresco y guardó el vídeo y las capturas · [prueba 48622135589](https://github.com/yisusss76/agenda-aula/actions/runs/48622135589).
 - [ ] T12. Preparar la defensa y el arranque (H1–H5). Aceptación: instrucciones reproducibles, guion de 15 minutos y casos de prueba para el equipo.

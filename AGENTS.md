@@ -22,3 +22,6 @@ El equipo abre la aplicación, comprueba los resultados, anota la revisión y ac
 Lee skills/validar-formularios/SKILL.md en T3–T6, skills/revisar-avisos/SKILL.md en T8–T10 y skills/revisar-interfaz/SKILL.md en T11.
 ## Ajuste tras una prueba real
 Antes de lanzar pruebas de la app, espera a que el usuario de pruebas ejecute SELECT 1 por TCP en la base objetivo. Un ping local puede responder durante el arranque provisional de MySQL.
+
+## Comandos de regresión
+Desde la raíz, ejecuta `php tests/limites.php` y, con el servidor y la base de pruebas en marcha, `python tests/probar.py`. En Windows utiliza también `py -3 tests/probar.py`. Comprueba los documentos con `python tests/comprobar-entrega.py`. El flujo de GitHub ejecuta la misma batería y la prueba de interfaz. Espera al resultado de la navegación después de enviar un formulario antes de verificar la pantalla siguiente.

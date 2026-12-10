@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agenda Aula · Los Mugiwara</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#122b44;font:clamp(18px,2.4vw,36px)/1.4 Arial,sans-serif}
+main{width:min(90vw,1150px);margin:7vh auto}section{border-top:8px solid #34716c;min-height:70vh;padding-top:3vh}
+small{font-size:.6em;color:#395e67;font-weight:bold}h1{font-size:clamp(40px,6.6vw,92px);line-height:1;letter-spacing:-.05em;margin:.4em 0}
+h2{font-size:1.05em;margin:.8em 0 .4em}p{max-width:42em}aside{font-size:.72em;background:#e6eeef;border-left:5px solid #34716c;padding:1em}
+nav{display:flex;align-items:center;gap:12px}button{background:#1e3a5f;color:white;border:0;border-radius:6px;padding:.7em 1em;font:inherit;font-size:.67em;min-height:44px}
+button:disabled{opacity:.45}button:focus-visible{outline:3px solid #a55100}output{font-size:.7em}@media print{section[hidden]{display:block}section{break-after:page;min-height:0}nav{display:none}}
+</style></head><body><main>
+<section ><small>Jesús · Proyecto · 2 min</small><h1>Agenda Aula</h1><h2>¿Qué día era el examen?</h2><p>Cada estudiante guarda sus exámenes y entregas en una agenda privada. Al abrirla ve lo pendiente y qué fechas se acercan.</p><aside>12/15 en la priorización del equipo. Las entrevistas disponibles son simuladas.</aside></section>
+<section hidden><small>Darío · AGENTS.md · 3 min</small><h1>Instrucciones al agente</h1><h2>Una sola tarea cada vez</h2><p>El agente explica qué cambiará, programa, ejecuta las pruebas y anota qué ha comprobado. El equipo revisa el resultado.</p><aside>Regla añadida: esperar a que el usuario de la aplicación pueda ejecutar una consulta por TCP.</aside></section>
+<section hidden><small>José Manuel · Proceso · 3 min</small><h1>Del plan a la prueba</h1><h2>12 tareas, cinco historias de usuario</h2><p>Una entrega que vence en 48 horas muestra «Próximo». Una que vence en 49 horas queda fuera del panel.</p><aside>Incidencia T3: MySQL respondió al ping antes de aceptar la conexión de la aplicación. La siguiente ejecución pasó con la consulta de disponibilidad.</aside></section>
+<section hidden><small>Ángel · Skills · 2 min</small><h1>Tres skills propias del proyecto</h1><h2>Cómo hicimos comprobables las reglas</h2><p>Formularios: repetir el correo en mayúsculas. Avisos: fijar el reloj y cruzar el cambio de hora. Interfaz: comprobar foco, ancho y controles en Chrome.</p><aside>Evidencias en tests/probar.py, tests/limites.php y tests/interfaz.py.</aside></section>
+<section hidden><small>Equipo · Demo · 5 min</small><h1>Demostración en directo</h1><h2>Del alta a la entrega completada</h2><p>Jesús arranca la aplicación e inicia sesión. Darío crea y edita una entrega. José Manuel combina filtros. Ángel completa la entrega y la reabre.</p><aside>php -S 127.0.0.1:8000 -t public</aside></section>
+<nav aria-label="Diapositivas"><button id="anterior">Anterior</button><output aria-live="polite"></output><button id="siguiente">Siguiente</button></nav>
+</main><script>
+const paginas=Array.from(document.querySelectorAll('section'));
+let actual=0;
+function ir(indice) {
+    actual=Math.max(0,Math.min(paginas.length-1,indice));
+    paginas.forEach((pagina,i)=>pagina.hidden=i!==actual);
+    document.querySelector('output').textContent=(actual+1)+' de '+paginas.length;
+    document.querySelector('#anterior').disabled=actual===0;
+    document.querySelector('#siguiente').disabled=actual===paginas.length-1;
+}
+document.querySelector('#anterior').onclick=()=>ir(actual-1);
+document.querySelector('#siguiente').onclick=()=>ir(actual+1);
+document.addEventListener('keydown',evento=>{
+    if(evento.key==='ArrowRight') ir(actual+1);
+    if(evento.key==='ArrowLeft') ir(actual-1);
+});
+ir(0);
+</script></body></html>

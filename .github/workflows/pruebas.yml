@@ -41,6 +41,7 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsSL http://127.0.0.1:8000 | grep -q 'Agenda Aula'
           if test -f tests/limites.php; then php tests/limites.php; fi
           if test -f tests/probar.py; then python3 tests/probar.py; fi
+          python3 tests/comprobar-entrega.py
           mkdir -p evidencias
           xvfb-run -a -s "-screen 0 1366x850x24" "$RUNNER_TEMP/navegador/bin/python" tests/interfaz.py
       - uses: actions/upload-artifact@v4
