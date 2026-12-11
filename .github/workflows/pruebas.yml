@@ -1,0 +1,68 @@
+name: Pruebas de Agenda Aula
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: solo-ci-efimera
+          MYSQL_DATABASE: agenda_aula
+          MYSQL_USER: agenda_app
+          MYSQL_PASSWORD: cuenta-ci-efimera
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysql --protocol=TCP -h127.0.0.1 -uagenda_app -pcuenta-ci-efimera agenda_aula -e 'SELECT 1'" --health-interval=5s --health-timeout=3s --health-retries=24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar PHP y MySQL
+        run: |
+          php -v
+          php -r "exit(PHP_MAJOR_VERSION == 8 && PHP_MINOR_VERSION == 3 && extension_loaded('pdo_mysql') ? 0 : 1);"
+          MYSQL_PWD=cuenta-ci-efimera mysql -h127.0.0.1 -uagenda_app agenda_aula -e "SELECT VERSION()"
+      - name: Preparar el navegador de pruebas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/navegador"
+          "$RUNNER_TEMP/navegador/bin/pip" -q install selenium==4.27.1
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update && sudo apt-get -qq install ffmpeg; fi
+      - name: Preparar y probar
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          if test -f database/schema.sql; then
+            MYSQL_PWD=cuenta-ci-efimera mysql -h127.0.0.1 -uagenda_app agenda_aula < database/schema.sql
+            php -r "file_put_contents('config/config.local.php', '<?php return ' . var_export(['host'=>'127.0.0.1','puerto'=>3306,'base'=>'agenda_aula','usuario'=>'agenda_app','clave'=>'cuenta-ci-efimera'],true) . ';');"
+          fi
+          php -S 127.0.0.1:8000 -t public > /tmp/agenda-php.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsSL http://127.0.0.1:8000 | grep -q 'Agenda Aula'
+          if test -f tests/limites.php; then php tests/limites.php; fi
+          if test -f tests/probar.py; then python3 tests/probar.py; fi
+          python3 tests/comprobar-entrega.py
+          mkdir -p evidencias
+          xvfb-run -a -s "-screen 0 1366x850x24" "$RUNNER_TEMP/navegador/bin/python" tests/interfaz.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-agenda-aula
+          path: evidencias/
+          retention-days: 90
+      - name: Verificar y preparar la entrega
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of default=nw=1 evidencias/demo-agenda-aula.mp4
+          mkdir -p "$RUNNER_TEMP/entrega"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/entrega"
+          cp -r evidencias "$RUNNER_TEMP/entrega/defensa/"
+          cd "$RUNNER_TEMP/entrega"
+          python3 tests/comprobar-entrega.py
+          test -s defensa/evidencias/agenda-escritorio.png
+          test -s defensa/evidencias/agenda-movil.png
+          test ! -e config/config.local.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Agenda-Aula-entrega
+          path: ${{ runner.temp }}/entrega/
+          include-hidden-files: true
+          retention-days: 90

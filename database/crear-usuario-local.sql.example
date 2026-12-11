@@ -1,0 +1,3 @@
+-- Edita la clave en tu copia local antes de ejecutar.
+CREATE USER 'agenda_app'@'127.0.0.1' IDENTIFIED BY 'CAMBIAR_CLAVE_LOCAL';
+GRANT SELECT, INSERT, UPDATE, DELETE ON agenda_aula.* TO 'agenda_app'@'127.0.0.1';
