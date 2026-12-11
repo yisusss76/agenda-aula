@@ -112,18 +112,43 @@ assert "Evento reabierto" in cambiar("pendiente")
 assert any(str(a["id"])==evento for a in json.loads(abrir("/api/avisos.php")))
 print("Completar y reabrir recalculan agenda y avisos.")
 
-# Simular una caída únicamente con la configuración efímera del runner de pruebas.
+# Instancia desechable que puede abrir formularios, pero carece de base de datos.
 if os.environ.get("GITHUB_ACTIONS") == "true":
-    configuracion = raiz / "config/config.local.php"
-    original = configuracion.read_bytes()
-    token_formulario = ficha("/evento.php")
-    try:
-        configuracion.write_text("<?php return ['host'=>'127.0.0.1','puerto'=>1,'base'=>'agenda_aula','usuario'=>'agenda_app','clave'=>'ficticia'];", encoding="utf-8")
-        pantalla = abrir("/acciones/guardar-evento.php", {"token":token_formulario, "titulo":"Entrega sin conexión",
-            "asignatura":"DIW","tipo":"entrega","fecha":"2027-01-19","hora":"12:30"})
-        assert "No se ha podido guardar" in pantalla and "Entrega sin conexión" in pantalla
-        assert "Evento guardado." not in pantalla
-    finally:
-        configuracion.write_bytes(original)
+    import shutil
+    import socket
+    import tempfile
+    import time
+
+    direccion_normal = base
+    with tempfile.TemporaryDirectory() as carpeta:
+        copia = Path(carpeta)
+        for nombre in ["public", "src", "templates"]:
+            shutil.copytree(raiz / nombre, copia / nombre)
+        (copia / "config").mkdir()
+        (copia / "config/config.local.php").write_text(
+            "<?php return ['host'=>'127.0.0.1','puerto'=>1,'base'=>'agenda_aula','usuario'=>'agenda_app','clave'=>'ficticia'];",
+            encoding="utf-8")
+        with socket.socket() as reserva:
+            reserva.bind(("127.0.0.1", 0))
+            puerto = reserva.getsockname()[1]
+        servidor = subprocess.Popen([os.environ.get("PHP_AGENDA","php"),"-S",f"127.0.0.1:{puerto}","-t","public"],
+            cwd=copia, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            base = f"http://127.0.0.1:{puerto}"
+            for intento in range(30):
+                try:
+                    token_formulario = ficha("/evento.php")
+                    break
+                except error.URLError:
+                    if intento == 29: raise
+                    time.sleep(0.1)
+            pantalla = abrir("/acciones/guardar-evento.php", {"token":token_formulario, "titulo":"Entrega sin conexión",
+                "asignatura":"DIW","tipo":"entrega","fecha":"2027-01-19","hora":"12:30"})
+            assert "No se ha podido guardar" in pantalla and "Entrega sin conexión" in pantalla
+            assert "Evento guardado." not in pantalla
+        finally:
+            base = direccion_normal
+            servidor.terminate()
+            servidor.wait()
     assert "<h2>Entrega sin conexión</h2>" not in abrir("/agenda.php")
     print("Fallo de guardado: se conservó el formulario y no se insertó el evento.")

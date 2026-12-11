@@ -19,3 +19,5 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - T12. La ejecución 48622702700 pasó con los documentos, las cinco historias, la prueba de navegador, la grabación y las capturas. Las 12 casillas tienen comprobación técnica.
 - Para reproducir la entrega se empaquetan los archivos versionados y las evidencias del mismo recorrido. El ZIP excluye la configuración local de la base.
 - Equipo: José Manuel figuraba como colaborador. GitHub confirmó el envío de las invitaciones a Darío y Ángel. La revisión de un compañero, la rotación en clase y la defensa en vivo quedan para sus autores.
+
+- Prueba de caída de la base: el primer método cambiaba la configuración de un servidor en marcha y produjo un resultado inconsistente entre ejecuciones. La prueba ahora usa una segunda instancia temporal con configuración independiente para reproducir el fallo sin tocar la aplicación que usa Chrome.
