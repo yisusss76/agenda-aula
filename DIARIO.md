@@ -14,3 +14,8 @@ El portátil ofrece PHP 8.2.12 y MariaDB 10.4.32 en XAMPP, frente al objetivo PH
 - T9. La API responde con avisos propios, rechaza visitantes y la agenda programa la actualización a 60 segundos. Ejecución 48620473208.
 - T10. Completar quita el aviso y conserva el evento en Completados; reabrir lo devuelve a pendientes y recupera su aviso. Ejecución 48620771536.
 - T11. Chrome recorrió las cinco historias, comprobó teclado, zoom, dimensiones y fallos de refresco y guardó el vídeo y las capturas. Ejecución 48622135589.
+
+## 11 de diciembre de 2026 · cierre técnico
+- T12. La ejecución 48622702700 pasó con los documentos, las cinco historias, la prueba de navegador, la grabación y las capturas. Las 12 casillas tienen comprobación técnica.
+- Para reproducir la entrega se empaquetan los archivos versionados y las evidencias del mismo recorrido. El ZIP excluye la configuración local de la base.
+- Equipo: José Manuel figuraba como colaborador. GitHub confirmó el envío de las invitaciones a Darío y Ángel. La revisión de un compañero, la rotación en clase y la defensa en vivo quedan para sus autores.

@@ -111,3 +111,19 @@ assert not any(str(a["id"])==evento for a in json.loads(abrir("/api/avisos.php")
 assert "Evento reabierto" in cambiar("pendiente")
 assert any(str(a["id"])==evento for a in json.loads(abrir("/api/avisos.php")))
 print("Completar y reabrir recalculan agenda y avisos.")
+
+# Simular una caída únicamente con la configuración efímera del runner de pruebas.
+if os.environ.get("GITHUB_ACTIONS") == "true":
+    configuracion = raiz / "config/config.local.php"
+    original = configuracion.read_bytes()
+    token_formulario = ficha("/evento.php")
+    try:
+        configuracion.write_text("<?php return ['host'=>'127.0.0.1','puerto'=>1,'base'=>'agenda_aula','usuario'=>'agenda_app','clave'=>'ficticia'];", encoding="utf-8")
+        pantalla = abrir("/acciones/guardar-evento.php", {"token":token_formulario, "titulo":"Entrega sin conexión",
+            "asignatura":"DIW","tipo":"entrega","fecha":"2027-01-19","hora":"12:30"})
+        assert "No se ha podido guardar" in pantalla and "Entrega sin conexión" in pantalla
+        assert "Evento guardado." not in pantalla
+    finally:
+        configuracion.write_bytes(original)
+    assert "<h2>Entrega sin conexión</h2>" not in abrir("/agenda.php")
+    print("Fallo de guardado: se conservó el formulario y no se insertó el evento.")

@@ -114,11 +114,17 @@ try:
     errores = [r for r in navegador.get_log("browser") if r["level"]=="SEVERE" and "favicon" not in r["message"]]
     assert not errores, errores
     print("Chrome: registro, teclado, acceso, alta, filtros, edición, completar y reabrir. Móvil 360, escritorio 1366 y zoom 200 %.")
-    # Verificar en el navegador la ruta de error y la recuperación periódica sin esperar un minuto.
-    navegador.execute_script("window.consultaOriginal=window.fetch; window.fetch=()=>Promise.reject(new Error('prueba')); actualizarAvisos()")
-    WebDriverWait(navegador,5).until(lambda d:"No se han podido" in d.find_element(By.ID,"estado-avisos").text)
-    navegador.execute_script("window.fetch=window.consultaOriginal; actualizarAvisos()")
-    WebDriverWait(navegador,5).until(lambda d:"Próximo" in d.find_element(By.ID,"avisos").text)
+    if grabador:
+        grabador.communicate(input=b"q", timeout=20)
+        assert grabador.returncode == 0
+        grabador = None
+    # Dejamos que el temporizador real detecte el fallo y después la recuperación.
+    navegador.execute_script("window.consultaOriginal=window.fetch; window.fetch=()=>Promise.reject(new Error('prueba'))")
+    WebDriverWait(navegador,75).until(lambda d:"No se han podido" in d.find_element(By.ID,"estado-avisos").text)
+    assert navegador.find_element(By.ID,"avisos").text == ""
+    navegador.execute_script("window.fetch=window.consultaOriginal")
+    WebDriverWait(navegador,75).until(lambda d:"Próximo" in d.find_element(By.ID,"avisos").text)
+    print("Dos actualizaciones periódicas reales: fallo visible y recuperación del panel.")
 except Exception:
     print("Pantalla del fallo:", navegador.current_url, navegador.find_element(By.TAG_NAME,"body").text[:1500], flush=True)
     raise

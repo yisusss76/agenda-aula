@@ -60,3 +60,6 @@ Para probar la interfaz a mano, usa [los casos de clase](tests/casos-manuales.md
 [Entrevistas simuladas](defensa/entrevistas-simuladas.md). Sirven para ensayar el razonamiento en la defensa. La prueba externa del desarrollador nuevo y las entrevistas a estudiantes reales siguen pendientes.
 
 [Descargar la grabación MP4 y las capturas de la demo verificada](https://github.com/yisusss76/agenda-aula/actions/runs/48622135589/artifacts/16444140218). GitHub pide entrar con una cuenta que tenga acceso al repositorio privado.
+
+## ZIP de entrega
+En la ejecución correcta de GitHub Actions, **Agenda-Aula-entrega** reúne el código, la documentación y la carpeta `defensa/evidencias` con el vídeo y las dos capturas de esa ejecución. Descomprime el ZIP antes de abrir la presentación. Para la aplicación, sigue los pasos de instalación desde la carpeta que contiene este README. El historial por tarea se consulta en GitHub.

@@ -26,4 +26,5 @@ Cada casilla registra la comprobación técnica del agente. La revisión de otro
 ## Diseño y cierre
 - [x] T11. Adaptar la interfaz (H1–H5). Aceptación: probar móvil y escritorio, foco visible y botones de 44 px.
   - Comprobado: Chrome recorrió las cinco historias, comprobó teclado, zoom, dimensiones y fallos de refresco y guardó el vídeo y las capturas · [prueba 48622135589](https://github.com/yisusss76/agenda-aula/actions/runs/48622135589).
-- [ ] T12. Preparar la defensa y el arranque (H1–H5). Aceptación: instrucciones reproducibles, guion de 15 minutos y casos de prueba para el equipo.
+- [x] T12. Preparar la defensa y el arranque (H1–H5). Aceptación: instrucciones reproducibles, guion de 15 minutos y casos de prueba para el equipo.
+  - Comprobado: desde una copia limpia se cargó MySQL, arrancó el servidor PHP y pasaron los casos por HTTP y en Chrome. El control de entrega verificó los enlaces, las cinco diapositivas y el guion para cuatro personas. [Ejecución 48622702700](https://github.com/yisusss76/agenda-aula/actions/runs/48622702700).

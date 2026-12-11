@@ -49,3 +49,20 @@ jobs:
           name: demo-agenda-aula
           path: evidencias/
           retention-days: 90
+      - name: Verificar y preparar la entrega
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of default=nw=1 evidencias/demo-agenda-aula.mp4
+          mkdir -p "$RUNNER_TEMP/entrega"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/entrega"
+          cp -r evidencias "$RUNNER_TEMP/entrega/defensa/"
+          cd "$RUNNER_TEMP/entrega"
+          python3 tests/comprobar-entrega.py
+          test -s defensa/evidencias/agenda-escritorio.png
+          test -s defensa/evidencias/agenda-movil.png
+          test ! -e config/config.local.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Agenda-Aula-entrega
+          path: ${{ runner.temp }}/entrega/
+          include-hidden-files: true
+          retention-days: 90
