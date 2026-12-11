@@ -2,6 +2,12 @@
 
 Agenda privada de exámenes y entregas de **Los Mugiwara** · Jesús Godino Sánchez, Darío Reyes, José Manuel Reyes y Ángel Rosales. Cada estudiante puede organizar sus fechas, filtrarlas, consultar avisos y marcar lo terminado. Los avisos se actualizan dentro de la web cada minuto.
 
+## Estado de la práctica 3
+
+**Desarrollo completado.** Las 12 tareas del plan están verificadas y las cinco historias de usuario pasaron las pruebas por HTTP y en Chrome. La presentación, el guion para los cuatro integrantes y la grabación de respaldo están preparados para la defensa. [Resultados de las pruebas](https://github.com/yisusss76/agenda-aula/actions/runs/48729533353)
+
+José Manuel Reyes ha revisado el proyecto, según confirma el equipo. La revisión técnica de Codex recoge dos mejoras para la agenda. [Ver la revisión técnica](https://github.com/yisusss76/agenda-aula/pull/1#pullrequestreview-6294344064)
+
 ## Preparar el equipo
 
 PHP **8.3.x** con **pdo_mysql** y **mbstring**, MySQL **8.4.x**, Git 2.x y navegador. El entorno de referencia ejecutó PHP **8.3.6** y MySQL **8.4.13**. Git local **2.52.0.windows.1**. La aplicación funciona sin Composer, npm ni compilación. En Windows, ejecuta desde PowerShell con php, mysql y git en PATH. Comprueba las versiones antes de la demo.
@@ -53,7 +59,7 @@ Para probar la interfaz a mano, usa [los casos de clase](tests/casos-manuales.md
 - [Plan y comprobaciones](plan.md) · [Diario](DIARIO.md) · [Skills utilizadas](SKILLS.md) · [Resultados](tests/resultados.md).
 - [Presentación para proyectar](defensa/presentacion.html). Abre la copia descargada en un navegador y avanza con las flechas.
 - [Guion de los cuatro integrantes](defensa/guion.md). Incluye los cinco minutos de demo y las rutas del código.
-- [Historial de la rama](https://github.com/yisusss76/agenda-aula/commits/feat/agenda-aula/). El equipo revisa el cambio antes de integrarlo en main.
+- [Historial de la rama](https://github.com/yisusss76/agenda-aula/commits/feat/agenda-aula/).
 
 ## Material de la fase anterior
 
